@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>환승연애 시즌4: 영국 × 유럽연합</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Nanum+Square+Round&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Gowun Dodum', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 25%, #ffecd2 50%, #a8edea 75%, #fed6e3 100%);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            padding: 20px;
+            line-height: 1.8;
+            font-size: 16px;
+            color: #4a4a4a;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 카드 스타일 */
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 
+                8px 8px 20px rgba(0, 0, 0, 0.08),
+                -8px -8px 20px rgba(255, 255, 255, 0.9),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+        }
+
+        /* 헤더 */
+        .header-card {
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            color: white;
+            padding: 40px 30px;
+        }
+
+        .header-card h1 {
+            font-family: 'Jua', sans-serif;
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .couple-display {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .country-box {
+            background: white;
+            border-radius: 20px;
+            padding: 20px 30px;
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #333;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .heart-break {
+            font-size: 2.5em;
+            animation: pulse 1.5s ease infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* 입력 필드 */
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #6b5b95;
+            font-size: 1.1em;
+        }
+
+        .input-group input, .input-group textarea {
+            width: 100%;
+            padding: 15px 20px;
+            border: 3px solid #e8e0f0;
+            border-radius: 20px;
+            font-size: 16px;
+            font-family: 'Gowun Dodum', sans-serif;
+            transition: all 0.3s ease;
+            background: #fafafa;
+        }
+
+        .input-group input:focus, .input-group textarea:focus {
+            outline: none;
+            border-color: #a78bfa;
+            background: white;
+            box-shadow: 0 0 20px rgba(167, 139, 250, 0.3);
+        }
+
+        .input-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* 버튼 */
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            border-radius: 30px;
+            font-size: 1.2em;
+            font-family: 'Jua', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+            display: block;
+            margin: 30px auto 0;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(102, 126, 234, 0.5);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        /* 섹션 제목 */
+        .section-title {
+            font-family: 'Jua', sans-serif;
+            font-size: 1.8em;
+            color: #6b5b95;
+            margin-bottom: 25px;
+            text-align: center;
+            padding-bottom: 15px;
+            border-bottom: 3px dashed #e8d5f0;
+        }
+
+        /* 인터뷰 박스 */
+        .interview-box {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 25px;
+            padding: 25px;
+            margin: 20px 0;
+            position: relative;
+            border-left: 5px solid #ff9a9e;
+        }
+
+        .interview-box::before {
+            content: '🎤';
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            font-size: 1.8em;
+            background: white;
+            border-radius: 50%;
+            padding: 5px;
+        }
+
+        .interview-box p {
+            margin-bottom: 15px;
+            line-height: 2;
+        }
+
+        .interview-box .speaker {
+            font-weight: bold;
+            color: #d63384;
+            font-size: 1.1em;
+        }
+
+        /* 체크박스 스타일 */
+        .checkbox-group {
+            margin: 25px 0;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 18px 20px;
+            margin: 12px 0;
+            background: #f8f5ff;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+        }
+
+        .checkbox-item:hover {
+            background: #f0e6ff;
+            transform: translateX(5px);
+        }
+
+        .checkbox-item.checked {
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            border-color: #a78bfa;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 24px;
+            height: 24px;
+            margin-top: 2px;
+            accent-color: #7c3aed;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .checkbox-item span {
+            flex: 1;
+            font-size: 1.05em;
+        }
+
+        /* 선택 버튼 */
+        .choice-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+
+        .choice-btn {
+            background: white;
+            border: 4px solid #e8e0f0;
+            border-radius: 25px;
+            padding: 30px 40px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            min-width: 200px;
+        }
+
+        .choice-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .choice-btn.selected-reunion {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            border-color: #ff6b95;
+        }
+
+        .choice-btn.selected-transfer {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border-color: #5bcbba;
+        }
+
+        .choice-btn .emoji {
+            font-size: 3em;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .choice-btn .label {
+            font-family: 'Jua', sans-serif;
+            font-size: 1.4em;
+            color: #4a4a4a;
+        }
+
+        /* 그래프 컨테이너 */
+        .chart-container {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .chart-title {
+            font-family: 'Jua', sans-serif;
+            text-align: center;
+            color: #6b5b95;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        /* 긍정/부정 그리드 */
+        .impact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        @media (max-width: 600px) {
+            .impact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .impact-box {
+            border-radius: 25px;
+            padding: 25px;
+        }
+
+        .impact-box.positive {
+            background: linear-gradient(135deg, #a8edea 0%, #d4fc79 100%);
+        }
+
+        .impact-box.negative {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+        }
+
+        .impact-box h4 {
+            font-family: 'Jua', sans-serif;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .impact-box textarea {
+            width: 100%;
+            min-height: 150px;
+            border: 3px solid rgba(255,255,255,0.8);
+            border-radius: 15px;
+            padding: 15px;
+            font-family: 'Gowun Dodum', sans-serif;
+            font-size: 15px;
+            background: rgba(255,255,255,0.7);
+            resize: vertical;
+        }
+
+        .impact-box textarea:focus {
+            outline: none;
+            border-color: white;
+            background: rgba(255,255,255,0.9);
+        }
+
+        /* 결과 카드 */
+        .result-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            color: white;
+            text-align: center;
+            padding: 40px 30px;
+        }
+
+        .result-card h2 {
+            font-family: 'Jua', sans-serif;
+            font-size: 2em;
+            margin-bottom: 30px;
+        }
+
+        .result-item {
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            padding: 20px;
+            margin: 15px 0;
+            text-align: left;
+            color: #4a4a4a;
+        }
+
+        .result-item .label {
+            color: #7c3aed;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 1.05em;
+        }
+
+        .result-item .value {
+            font-size: 1.1em;
+            line-height: 1.8;
+            white-space: pre-wrap;
+        }
+
+        .save-btn {
+            background: white;
+            color: #7c3aed;
+            border: none;
+            padding: 18px 50px;
+            border-radius: 30px;
+            font-size: 1.2em;
+            font-family: 'Jua', sans-serif;
+            cursor: pointer;
+            margin-top: 25px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .save-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.3);
+        }
+
+        /* 힌트 박스 */
+        .hint-box {
+            background: linear-gradient(135deg, #fff9c4 0%, #ffe082 100%);
+            border-radius: 20px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 5px solid #ffc107;
+        }
+
+        .hint-box::before {
+            content: '💡 힌트';
+            font-weight: bold;
+            color: #f57c00;
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        /* 투표 결과 박스 */
+        .vote-result {
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            border-radius: 25px;
+            padding: 30px;
+            text-align: center;
+            margin: 25px 0;
+        }
+
+        .vote-result h4 {
+            font-family: 'Jua', sans-serif;
+            font-size: 1.4em;
+            margin-bottom: 20px;
+            color: #4a4a4a;
+        }
+
+        .vote-numbers {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .vote-item {
+            text-align: center;
+        }
+
+        .vote-item .percent {
+            font-family: 'Jua', sans-serif;
+            font-size: 2.5em;
+            color: #6b5b95;
+        }
+
+        .vote-item .desc {
+            font-size: 1.1em;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        /* 구름 장식 */
+        .cloud {
+            position: fixed;
+            font-size: 3em;
+            opacity: 0.3;
+            z-index: -1;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .cloud:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; }
+        .cloud:nth-child(2) { top: 20%; right: 10%; animation-delay: 2s; }
+        .cloud:nth-child(3) { bottom: 30%; left: 8%; animation-delay: 4s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* 에러 메시지 */
+        .error-msg {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            color: #d63384;
+            padding: 15px 25px;
+            border-radius: 20px;
+            text-align: center;
+            margin: 15px 0;
+            font-weight: bold;
+            display: none;
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        /* 진행바 */
+        .progress-bar {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .progress-dot {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #e0e0e0;
+            transition: all 0.3s ease;
+        }
+
+        .progress-dot.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transform: scale(1.2);
+        }
+
+        .progress-dot.completed {
+            background: #a78bfa;
+        }
+
+        /* 반응형 */
+        @media (max-width: 600px) {
+            .header-card h1 {
+                font-size: 1.8em;
+            }
+
+            .country-box {
+                padding: 15px 20px;
+                font-size: 1.2em;
+            }
+
+            .choice-btn {
+                min-width: 150px;
+                padding: 20px 30px;
+            }
+
+            .choice-btn .emoji {
+                font-size: 2.5em;
+            }
+
+            .section-title {
+                font-size: 1.4em;
+            }
+        }
+
+        /* 캡처용 스타일 */
+        #captureArea {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 25%, #ffecd2 50%, #a8edea 75%, #fed6e3 100%);
+            padding: 30px;
+            border-radius: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="cloud">☁️</div>
+    <div class="cloud">☁️</div>
+    <div class="cloud">☁️</div>
+
+    <div class="container">
+        <!-- 섹션 0: 시작 -->
+        <div class="section active" id="section0">
+            <div class="card header-card">
+                <div style="font-size: 1.5em; margin-bottom: 10px;">💕 ☁️ 💕 ☁️ 💕</div>
+                <h1>환승연애 시즌4</h1>
+                <p style="font-size: 1.2em; margin-bottom: 10px;">🇬🇧 영국 × 유럽연합 🇪🇺</p>
+                <div class="couple-display">
+                    <div class="country-box">GB</div>
+                    <div class="heart-break">💔</div>
+                    <div class="country-box">EU</div>
+                </div>
+                <p style="opacity: 0.9;">47년 장기연애 끝에 결별한 두 사람의 이야기</p>
+            </div>
+
+            <div class="card">
+                <h3 style="font-family: 'Jua', sans-serif; color: #6b5b95; margin-bottom: 20px; text-align: center;">📝 학습자 정보 입력</h3>
+                <div class="input-group">
+                    <label>🎒 학번</label>
+                    <input type="text" id="studentId" placeholder="예: 10101">
+                </div>
+                <div class="input-group">
+                    <label>😊 이름</label>
+                    <input type="text" id="studentName" placeholder="이름을 입력하세요">
+                </div>
+                <button class="btn" onclick="startLearning()">💕 학습 시작하기</button>
+            </div>
+        </div>
+
+        <!-- 섹션 1: 이별의 이유 -->
+        <div class="section" id="section1">
+            <div class="progress-bar">
+                <div class="progress-dot active"></div>
+                <div class="progress-dot"></div>
+                <div class="progress-dot"></div>
+                <div class="progress-dot"></div>
+            </div>
+
+            <div class="card">
+                <h2 class="section-title">💔 STEP 1. 이별의 이유</h2>
+                <p style="text-align: center; color: #888; margin-bottom: 20px;">영국의 인터뷰를 읽고, 브렉시트의 원인을 찾아보세요!</p>
+
+                <div class="interview-box">
+                    <p><span class="speaker">🇬🇧 영국:</span></p>
+                    <p>"솔직히 말하면... 유럽연합과의 관계는 늘 복잡했어요. 시간이 흐르면서 조금씩 마음이 달라졌어요."</p>
+                    <p>"우린 늘 <strong style="color: #d63384;">돈을 많이 냈어요.</strong> 유럽 연합의 큰 행사나 위기가 있을 때마다 <strong style="color: #d63384;">분담금도 많이 부담했죠.</strong>"</p>
+                    <p>"특히 2012년쯤 유럽 남부에서 재정 위기가 터졌을 때, 우린 그 나라들을 돕기 위해 큰돈을 냈어요. 근데 우리 국민들은 묻더라고요. <strong style="color: #d63384;">'왜 우리가 남의 나라 빚을 갚아줘야 해?'</strong> 그때부터 조금씩 거리감이 생긴 것 같아요."</p>
+                </div>
+
+                <div class="interview-box">
+                    <p><span class="speaker">🇬🇧 영국:</span></p>
+                    <p>"또 하나는 사람 문제였어요. 유럽연합에 있으면, 회원국 국민들이 <strong style="color: #d63384;">자유롭게 이동할 수 있잖아요.</strong> 그건 좋은 제도였지만, 현실은 그렇게 간단하지 않았어요."</p>
+                    <p>"폴란드, 루마니아 같은 나라에서 많은 사람들이 일하러 왔죠. 덕분에 일손은 늘었지만, 영국 사람들은 <strong style="color: #d63384;">일자리와 복지 혜택이 줄었다는 불만</strong>을 쏟아냈어요. '이건 너무 불공평해'라는 목소리가 커졌죠."</p>
+                    <p>"그즈음 유럽 안에서는 <strong style="color: #d63384;">테러가 잇따랐어요.</strong> 2015년 파리 테러, 그리고 시리아 내전으로 밀려온 난민들. 뉴스마다 불안한 장면이 나왔고, 사람들은 '우리도 위험해질 수 있다'고 생각했어요. 그때부터 <strong style="color: #d63384;">'우린 우리만의 국경을 지켜야 해'</strong>라는 말이 많이졌죠."</p>
+                </div>
+
+                <div class="interview-box">
+                    <p><span class="speaker">🇬🇧 영국:</span></p>
+                    <p>"결정적으로, 우리 안엔 늘 이런 생각이 있었어요. <strong style="color: #d63384;">'우린 영국이잖아. 오래된 전통과 왕실이 있는 나라야. 우리 법은 우리가 정하고, 우리 길은 우리가 택해야지.'</strong>"</p>
+                    <p>"그 <strong style="color: #d63384;">자부심</strong>이 자꾸 유럽연합의 규칙과 부딪혔어요. 금융 규제, 환경 기준, 농업 보조금까지... 하나하나가 마치 내 삶을 대신 결정하는 것 같았어요. 그게 우리가 유럽 연합과 헤어진 이유예요."</p>
+                </div>
+
+                <div class="vote-result">
+                    <h4>🗳️ 2016년 영국 국민투표 결과 (투표율 72.2%)</h4>
+                    <div class="vote-numbers">
+                        <div class="vote-item">
+                            <div class="percent">51.9%</div>
+                            <div class="desc">탈퇴 (17,410,742표)</div>
+                        </div>
+                        <div class="vote-item">
+                            <div class="percent">48.1%</div>
+                            <div class="desc">잔류 (16,141,241표)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 style="font-family: 'Jua', sans-serif; color: #6b5b95; margin: 30px 0 20px;">✅ 브렉시트의 원인을 모두 골라보세요!</h3>
+
+                <div class="checkbox-group" id="section1Checkboxes">
+                    <label class="checkbox-item" onclick="toggleCheckbox(this)">
+                        <input type="checkbox" value="correct1">
+                        <span>EU 분담금 부담이 너무 컸다</span>
+                    </label>
+                    <label class="checkbox-item" onclick="toggleCheckbox(this)">
+                        <input type="checkbox" value="wrong1">
+                        <span>영국의 경제가 EU 가입 후 계속 성장했다</span>
+                    </label>
+                    <label class="checkbox-item" onclick="toggleCheckbox(this)">
+                        <input type="checkbox" value="correct2">
+                        <span>동유럽 이민자 증가로 일자리와 복지에 대한 불만이 커졌다</span>
+                    </label>
+                    <label class="checkbox-item" onclick="toggleCheckbox(this)">
+                        <input type="checkbox" value="correct3">
+                        <span>테러와 난민 문제로 안보에 대한 우려가 생겼다</span>
+                    </label>
+                    <label class="checkbox-item" onclick="toggleCheckbox(this)">
+                        <input type="checkbox" value="wrong2">
+                        <span>유럽연합이 영국에 가입을 강요했다</span>
+                    </label>
+                    <label class="checkbox-item" onclick="toggleCheckbox(this)">
+                        <input type="checkbox" value="correct4">
+                        <span>영국의 자주성과 자부심이 EU 규제와 충돌했다</span>
+                    </label>
+                </div>
+
+                <div class="error-msg" id="error1">🤔 다시 한번 인터뷰를 읽어보세요! 올바른 답을 모두 선택해주세요~</div>
+
+                <div class="input-group">
+                    <label>📝 위 원인 중 가장 중요하다고 생각하는 것은? 그 이유는?</label>
+                    <textarea id="reason1" placeholder="예: 저는 ○○이 가장 중요한 원인이라고 생각합니다. 왜냐하면..."></textarea>
+                </div>
+
+                <button class="btn" onclick="goToSection(2)">다음으로 💕</button>
+            </div>
+        </div>
+
+        <!-- 섹션 2: 이별 택배 -->
+        <div class="section" id="section2">
+            <div class="progress-bar">
+                <div class="progress-dot completed"></div>
+                <div class="progress-dot active"></div>
+                <div class="progress-dot"></div>
+                <div class="progress-dot"></div>
+            </div>
+
+            <div class="card">
+                <h2 class="section-title">📦 STEP 2. 이별 택배가 도착했습니다</h2>
+                <p style="text-align: center; color: #888; margin-bottom: 20px;">브렉시트 이후 영국에 어떤 변화가 생겼을까요?</p>
+
+                <div class="chart-container">
+                    <div class="chart-title">📊 영국의 대EU 상품 수출·수입액 추이 (단위: 억 유로)</div>
+                    <canvas id="tradeChart"></canvas>
+                </div>
+
+                <div class="chart-container">
+                    <div class="chart-title">📊 영국 연도별 이민자 수 추이 (단위: 만 명)</div>
+                    <canvas id="immigrationChart"></canvas>
+                </div>
+
+                <div class="hint-box">
+                    <p>2020년 1월 31일, 영국은 공식적으로 EU를 탈퇴했어요. 그래프에서 <strong>2020년 전후</strong>의 변화를 살펴보세요!</p>
+                </div>
+
+                <h3 style="font-family: 'Jua', sans-serif; color: #6b5b95; margin: 30px 0 20px;">✅ 그래프에서 발견한 변화를 모두 골라보세요!</h3>
+
+                <div class="checkbox-group" id="section2Checkboxes">
+                    <label class="checkbox-item" onclick="toggleCheckbox(this)">
+                        <input type="checkbox" value="correct1">
+                        <span>브렉시트 이후(2020년) EU로의 수출이 급격히 감소했다</span>
+                    </label>
+                    <label class="checkbox-item" onclick="toggleCheckbox(this)">
+                        <input type="checkbox" value="wrong1">
+                        <span>브렉시트 이후 EU와의 무역이 크게 증가했다</span>
+                    </label>
+                    <label class="checkbox-item" onclick="toggleCheckbox(this)">
+                        <input type="checkbox" value="correct2">
+                        <span>2020년 EU 이민자 수가 급격히 줄었다가 이후 비EU 이민자가 크게 늘었다</span>
+                    </label>
+                    <label class="checkbox-item" onclick="toggleCheckbox(this)">
+                        <input type="checkbox" value="correct3">
+                        <span>수출보다 수입이 더 많아 무역 적자가 계속되고 있다</span>
+                    </label>
+                    <label class="checkbox-item" onclick="toggleCheckbox(this)">
+                        <input type="checkbox" value="wrong2">
+                        <span>브렉시트 이후 이민자가 완전히 사라졌다</span>
+                    </label>
+                </div>
+
+                <div class="error-msg" id="error2">📊 그래프를 다시 한번 자세히 살펴보세요! 숫자의 변화에 주목해보세요~</div>
+
+                <div class="input-group">
+                    <label>📝 그래프를 분석하고 느낀 점을 적어보세요</label>
+                    <textarea id="graphAnalysis" placeholder="예: 그래프를 보니 브렉시트 이후 영국의 무역이..."></textarea>
+                </div>
+
+                <button class="btn" onclick="goToSection(3)">다음으로 💕</button>
+            </div>
+        </div>
+
+        <!-- 섹션 3: 브렉시트의 영향 -->
+        <div class="section" id="section3">
+            <div class="progress-bar">
+                <div class="progress-dot completed"></div>
+                <div class="progress-dot completed"></div>
+                <div class="progress-dot active"></div>
+                <div class="progress-dot"></div>
+            </div>
+
+            <div class="card">
+                <h2 class="section-title">🔄 STEP 3. 다시 만날 수 있을까?</h2>
+                <p style="text-align: center; color: #888; margin-bottom: 20px;">브렉시트의 긍정적·부정적 영향을 정리해봅시다!</p>
+
+                <div class="interview-box">
+                    <p><span class="speaker">📰 최근 뉴스:</span></p>
+                    <p>"2024년 여론조사에서 영국인 55%가 <strong style="color: #d63384;">'브렉시트는 실패'</strong>라고 응답했어요. EU 재가입을 원하는 사람도 <strong style="color: #d63384;">60%</strong>에 달해요."</p>
+                    <p>"하지만 일부에서는 '이제 우리만의 규칙으로 <strong style="color: #5bcbba;">새로운 무역 파트너</strong>를 찾을 수 있다'며 긍정적으로 보기도 해요."</p>
+                </div>
+
+                <div class="hint-box">
+                    <p><strong>긍정적 영향 예시:</strong> 독자적인 무역 협정, 이민 정책 자율권, EU 규제에서 벗어남</p>
+                    <p><strong>부정적 영향 예시:</strong> 무역 감소, 인력 부족, 여행 불편, 물가 상승</p>
+                </div>
+
+                <h3 style="font-family: 'Jua', sans-serif; color: #6b5b95; margin: 25px 0 15px; text-align: center;">📋 브렉시트의 영향을 정리해보세요!</h3>
+
+                <div class="impact-grid">
+                    <div class="impact-box positive">
+                        <h4>😊 긍정적 영향</h4>
+                        <textarea id="positiveImpact" placeholder="브렉시트로 인한 좋은 점을 적어보세요..."></textarea>
+                    </div>
+                    <div class="impact-box negative">
+                        <h4>😢 부정적 영향</h4>
+                        <textarea id="negativeImpact" placeholder="브렉시트로 인한 나쁜 점을 적어보세요..."></textarea>
+                    </div>
+                </div>
+
+                <button class="btn" onclick="goToSection(4)">다음으로 💕</button>
+            </div>
+        </div>
+
+        <!-- 섹션 4: 최종 선택 -->
+        <div class="section" id="section4">
+            <div class="progress-bar">
+                <div class="progress-dot completed"></div>
+                <div class="progress-dot completed"></div>
+                <div class="progress-dot completed"></div>
+                <div class="progress-dot active"></div>
+            </div>
+
+            <div class="card">
+                <h2 class="section-title">💝 STEP 4. 당신의 선택은?</h2>
+                <p style="text-align: center; color: #888; margin-bottom: 10px;">만약 당신이 영국이라면 어떤 선택을 할 건가요?</p>
+                <p style="text-align: center; font-size: 2em; margin-bottom: 20px;">🇬🇧 💭 🤔</p>
+
+                <div class="choice-buttons">
+                    <div class="choice-btn" onclick="selectChoice('reunion', this)">
+                        <span class="emoji">💕</span>
+                        <span class="label">재회</span>
+                        <p style="font-size: 0.9em; color: #888; margin-top: 10px;">EU와 다시 함께하기</p>
+                    </div>
+                    <div class="choice-btn" onclick="selectChoice('transfer', this)">
+                        <span class="emoji">✨</span>
+                        <span class="label">환승</span>
+                        <p style="font-size: 0.9em; color: #888; margin-top: 10px;">새로운 파트너 찾기</p>
+                    </div>
+                </div>
+
+                <div id="selectedChoice" style="text-align: center; font-family: 'Jua', sans-serif; font-size: 1.3em; color: #7c3aed; margin: 20px 0; display: none;">
+                    나의 선택: <span id="choiceText"></span>
+                </div>
+
+                <div class="input-group">
+                    <label>💌 나의 선택 이유를 적어주세요</label>
+                    <textarea id="finalReason" placeholder="예: 저는 ○○을 선택했습니다. 왜냐하면..."></textarea>
+                </div>
+
+                <button class="btn" onclick="showResult()">🎉 결과 확인하기</button>
+            </div>
+        </div>
+
+        <!-- 섹션 5: 결과 -->
+        <div class="section" id="section5">
+            <div id="captureArea">
+                <div class="card result-card">
+                    <div style="font-size: 1.5em; margin-bottom: 10px;">💕 ☁️ 💕 ☁️ 💕</div>
+                    <h1 style="font-family: 'Jua', sans-serif; font-size: 2em;">환승연애 시즌4</h1>
+                    <p style="margin-top: 10px;">🇬🇧 영국 × 유럽연합 🇪🇺</p>
+                </div>
+
+                <div class="card">
+                    <h2 style="font-family: 'Jua', sans-serif; color: #6b5b95; text-align: center; margin-bottom: 25px;">🎉 학습 완료! 수고했어요~ 🎉</h2>
+
+                    <div class="result-item">
+                        <div class="label">👤 이름</div>
+                        <div class="value" id="resultName"></div>
+                    </div>
+
+                    <div class="result-item">
+                        <div class="label">🎒 학번</div>
+                        <div class="value" id="resultId"></div>
+                    </div>
+
+                    <div class="result-item">
+                        <div class="label">💝 나의 선택</div>
+                        <div class="value" id="resultChoice"></div>
+                    </div>
+
+                    <div class="result-item">
+                        <div class="label">💭 브렉시트 이별 이유 분석</div>
+                        <div class="value" id="resultReason1"></div>
+                    </div>
+
+                    <div class="result-item">
+                        <div class="label">📊 그래프 분석</div>
+                        <div class="value" id="resultGraph"></div>
+                    </div>
+
+                    <div class="result-item">
+                        <div class="label">😊 브렉시트 긍정적 영향</div>
+                        <div class="value" id="resultPositive"></div>
+                    </div>
+
+                    <div class="result-item">
+                        <div class="label">😢 브렉시트 부정적 영향</div>
+                        <div class="value" id="resultNegative"></div>
+                    </div>
+
+                    <div class="result-item">
+                        <div class="label">💌 최종 선택 이유</div>
+                        <div class="value" id="resultFinalReason"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="save-btn" onclick="saveAsImage()">📸 이미지로 저장하기</button>
+                <p style="color: #888; margin-top: 15px; font-size: 0.95em;">⬆️ 버튼을 누르면 학습 결과가 이미지로 저장됩니다!</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentSection = 0;
+        let selectedChoiceValue = '';
+        let studentName = '';
+        let studentId = '';
+
+        // 체크박스 토글
+        function toggleCheckbox(item) {
+            const checkbox = item.querySelector('input[type="checkbox"]');
+            checkbox.checked = !checkbox.checked;
+            item.classList.toggle('checked', checkbox.checked);
+        }
+
+        // 섹션 1 정답 체크
+        function checkSection1Answers() {
+            const checkboxes = document.querySelectorAll('#section1Checkboxes input[type="checkbox"]');
+            const correctAnswers = ['correct1', 'correct2', 'correct3', 'correct4'];
+            const wrongAnswers = ['wrong1', 'wrong2'];
+
+            let allCorrectChecked = true;
+            let anyWrongChecked = false;
+
+            checkboxes.forEach(cb => {
+                if (correctAnswers.includes(cb.value) && !cb.checked) {
+                    allCorrectChecked = false;
+                }
+                if (wrongAnswers.includes(cb.value) && cb.checked) {
+                    anyWrongChecked = true;
+                }
+            });
+
+            return allCorrectChecked && !anyWrongChecked;
+        }
+
+        // 섹션 2 정답 체크
+        function checkSection2Answers() {
+            const checkboxes = document.querySelectorAll('#section2Checkboxes input[type="checkbox"]');
+            const correctAnswers = ['correct1', 'correct2', 'correct3'];
+            const wrongAnswers = ['wrong1', 'wrong2'];
+
+            let allCorrectChecked = true;
+            let anyWrongChecked = false;
+
+            checkboxes.forEach(cb => {
+                if (correctAnswers.includes(cb.value) && !cb.checked) {
+                    allCorrectChecked = false;
+                }
+                if (wrongAnswers.includes(cb.value) && cb.checked) {
+                    anyWrongChecked = true;
+                }
+            });
+
+            return allCorrectChecked && !anyWrongChecked;
+        }
+
+        // 학습 시작
+        function startLearning() {
+            studentId = document.getElementById('studentId').value.trim();
+            studentName = document.getElementById('studentName').value.trim();
+
+            if (!studentId || !studentName) {
+                alert('학번과 이름을 모두 입력해주세요! 😊');
+                return;
+            }
+
+            goToSection(1);
+            initCharts();
+        }
+
+        // 섹션 이동
+        function goToSection(sectionNum) {
+            // 섹션 1에서 이동할 때 정답 체크
+            if (currentSection === 1 && sectionNum === 2) {
+                if (!checkSection1Answers()) {
+                    document.getElementById('error1').style.display = 'block';
+                    setTimeout(() => {
+                        document.getElementById('error1').style.display = 'none';
+                    }, 3000);
+                    return;
+                }
+            }
+
+            // 섹션 2에서 이동할 때 정답 체크
+            if (currentSection === 2 && sectionNum === 3) {
+                if (!checkSection2Answers()) {
+                    document.getElementById('error2').style.display = 'block';
+                    setTimeout(() => {
+                        document.getElementById('error2').style.display = 'none';
+                    }, 3000);
+                    return;
+                }
+            }
+
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById('section' + sectionNum).classList.add('active');
+            currentSection = sectionNum;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 선택 처리
+        function selectChoice(choice, element) {
+            document.querySelectorAll('.choice-btn').forEach(btn => {
+                btn.classList.remove('selected-reunion', 'selected-transfer');
+            });
+
+            if (choice === 'reunion') {
+                element.classList.add('selected-reunion');
+                selectedChoiceValue = '💕 재회 (EU와 다시 함께)';
+                document.getElementById('choiceText').textContent = '💕 재회';
+            } else {
+                element.classList.add('selected-transfer');
+                selectedChoiceValue = '✨ 환승 (새로운 파트너)';
+                document.getElementById('choiceText').textContent = '✨ 환승';
+            }
+
+            document.getElementById('selectedChoice').style.display = 'block';
+        }
+
+        // 결과 표시
+        function showResult() {
+            if (!selectedChoiceValue) {
+                alert('재회 또는 환승 중 하나를 선택해주세요! 💕');
+                return;
+            }
+
+            document.getElementById('resultName').textContent = studentName;
+            document.getElementById('resultId').textContent = studentId;
+            document.getElementById('resultChoice').textContent = selectedChoiceValue;
+            document.getElementById('resultReason1').textContent = document.getElementById('reason1').value || '(작성된 내용 없음)';
+            document.getElementById('resultGraph').textContent = document.getElementById('graphAnalysis').value || '(작성된 내용 없음)';
+            document.getElementById('resultPositive').textContent = document.getElementById('positiveImpact').value || '(작성된 내용 없음)';
+            document.getElementById('resultNegative').textContent = document.getElementById('negativeImpact').value || '(작성된 내용 없음)';
+            document.getElementById('resultFinalReason').textContent = document.getElementById('finalReason').value || '(작성된 내용 없음)';
+
+            goToSection(5);
+        }
+
+        // 이미지 저장
+        function saveAsImage() {
+            const captureArea = document.getElementById('captureArea');
+
+            html2canvas(captureArea, {
+                scale: 3,
+                useCORS: true,
+                allowTaint: true,
+                backgroundColor: '#ffecd2',
+                logging: false,
+                width: captureArea.scrollWidth,
+                height: captureArea.scrollHeight,
+                windowWidth: captureArea.scrollWidth,
+                windowHeight: captureArea.scrollHeight
+            }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = '브렉시트찬반_' + studentId + '_' + studentName + '.png';
+                link.href = canvas.toDataURL('image/png', 1.0);
+                link.click();
+            });
+        }
+
+        // 차트 초기화
+        function initCharts() {
+            // 무역 차트
+            const tradeCtx = document.getElementById('tradeChart').getContext('2d');
+            new Chart(tradeCtx, {
+                type: 'line',
+                data: {
+                    labels: ['2016', '2018', '2020', '2022', '2024'],
+                    datasets: [{
+                        label: '수출액',
+                        data: [2180, 2060, 1450, 1580, 1620],
+                        borderColor: '#ff6b6b',
+                        backgroundColor: 'rgba(255, 107, 107, 0.1)',
+                        borderWidth: 4,
+                        fill: true,
+                        tension: 0.3,
+                        pointRadius: 6,
+                        pointBackgroundColor: '#ff6b6b'
+                    }, {
+                        label: '수입액',
+                        data: [2960, 3020, 2650, 2850, 2920],
+                        borderColor: '#4ecdc4',
+                        backgroundColor: 'rgba(78, 205, 196, 0.1)',
+                        borderWidth: 4,
+                        fill: true,
+                        tension: 0.3,
+                        pointRadius: 6,
+                        pointBackgroundColor: '#4ecdc4'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            labels: { font: { size: 14, family: 'Gowun Dodum' } }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            min: 1000,
+                            max: 3500,
+                            ticks: { font: { family: 'Gowun Dodum' } }
+                        },
+                        x: {
+                            ticks: { font: { family: 'Gowun Dodum' } }
+                        }
+                    }
+                }
+            });
+
+            // 이민자 차트
+            const immigrationCtx = document.getElementById('immigrationChart').getContext('2d');
+            new Chart(immigrationCtx, {
+                type: 'line',
+                data: {
+                    labels: ['2016', '2018', '2020', '2022', '2024'],
+                    datasets: [{
+                        label: '순 이민자 수',
+                        data: [25, 9, 8, 87, 68],
+                        borderColor: '#667eea',
+                        backgroundColor: 'rgba(102, 126, 234, 0.1)',
+                        borderWidth: 4,
+                        fill: true,
+                        tension: 0.3,
+                        pointRadius: 6,
+                        pointBackgroundColor: '#667eea'
+                    }, {
+                        label: '비EU 국적 이민자',
+                        data: [20, 22, 15, 72, 85],
+                        borderColor: '#f093fb',
+                        backgroundColor: 'rgba(240, 147, 251, 0.1)',
+                        borderWidth: 4,
+                        fill: true,
+                        tension: 0.3,
+                        pointRadius: 6,
+                        pointBackgroundColor: '#f093fb'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            labels: { font: { size: 14, family: 'Gowun Dodum' } }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: { font: { family: 'Gowun Dodum' } }
+                        },
+                        x: {
+                            ticks: { font: { family: 'Gowun Dodum' } }
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
